@@ -1,0 +1,23 @@
+services:
+  db:
+    image: redis
+    volumes:
+      - ./data:/data
+  counter:
+    image: sergeyen76/2.5.docker2:latest
+    environment:
+      - PORT=3001
+      - REDIS_URL=redis://db
+    ports:
+      - 3001
+    depends_on:
+      - db        
+  books:
+    image: sergeyen76/2.5.docker:latest
+    environment:
+      - PORT=3000
+      - COUNTER_URL=http://counter:3001
+    ports:
+      - 80:3000
+    depends_on:
+      - counter
